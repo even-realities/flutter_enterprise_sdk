@@ -5,11 +5,11 @@ Their source, shared protocol, native examples and publishing scripts are manage
 in the dedicated [enterprise_sdk repository](https://github.com/even-realities/enterprise_sdk).
 Both SDKs own license parsing, exact SN selection, enterprise authorization,
 two-temple business authentication, time synchronization and Even Hub commands.
-They do not require the Flutter runtime. Both published native dependencies are pinned to beta.14. The Flutter plugin uses Maven Central on Android and SwiftPM on iOS.
+They do not require the Flutter runtime. Both published native dependencies are pinned to beta.15. The Flutter plugin uses Maven Central on Android and SwiftPM on iOS.
 
 ## Android — Maven Central
 
-**Published:** `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.14` is available from Maven Central.
+**Published:** `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.15` is available from Maven Central.
 
 ```kotlin
 // settings.gradle.kts: merge into your existing dependency repositories.
@@ -25,7 +25,7 @@ Add to `app/build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.evenrealities.devices:even-devices-native-android:0.1.0-beta.14")
+    implementation("com.evenrealities.devices:even-devices-native-android:0.1.0-beta.15")
 }
 ```
 
@@ -79,14 +79,14 @@ The Maven sources JAR contains Android implementation sources from the original 
 
 In Xcode, choose **File → Add Package Dependencies**, enter
 `https://github.com/even-realities/enterprise_sdk.git`, choose exact version
-`0.1.0-beta.14`, and add the **EvenDevicesSDK** product to your app target.
+`0.1.0-beta.15`, and add the **EvenDevicesSDK** product to your app target.
 
 For a Swift package consumer:
 
 ```swift
 .package(
     url: "https://github.com/even-realities/enterprise_sdk.git",
-    exact: "0.1.0-beta.14"
+    exact: "0.1.0-beta.15"
 )
 ```
 
@@ -146,7 +146,7 @@ Send `audioControl` with `enabled: false` to stop delivery. Closing the page or 
 
 ## G2 firmware updates
 
-For OTA, use the beta.14 Maven Central coordinate above or pin the iOS Swift package to `0.1.0-beta.14`. Subscribe to `onOtaEvent` during SDK initialization. After both temples reach READY, provide the complete G2 EVENOTA firmware bytes and the target firmware version from the release.
+For OTA, use the beta.15 Maven Central coordinate above or pin the iOS Swift package to `0.1.0-beta.15`. Subscribe to `onOtaEvent` during SDK initialization. After both temples reach READY, provide the complete G2 EVENOTA firmware bytes and the target firmware version from the release.
 
 ```kotlin
 val operation = sdk.startOta(firmware, targetVersion) // ByteArray, String

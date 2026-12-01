@@ -1,6 +1,6 @@
 # Enterprise Flutter SDK integration guide
 
-API baseline: native SDK **0.1.0-beta.14**, Flutter adapter API commit **ea53058edac83a6d7ecc6406593ab383c1f41e48**. Repository integration updated: 2026-11-11; the API is unchanged.
+This guide targets the Flutter adapter and standalone native SDK **0.1.0-beta.15**.
 
 ## 1. What this SDK provides
 
@@ -10,7 +10,7 @@ This package is distinct from the JavaScript/npm Even Hub SDK. Use [Even Hub: Ge
 
 Other platform guides: [Android Kotlin](https://github.com/even-realities/enterprise_sdk/blob/main/docs/enterprise/enterprise-android-sdk.md), [iOS Swift](https://github.com/even-realities/enterprise_sdk/blob/main/docs/enterprise/enterprise-ios-sdk.md).
 
-| Included | Boundary in beta.14 |
+| Included | Boundary in beta.15 |
 | --- | --- |
 | G2 scanning and left/right pair management | A scan observation or one ready leg is not whole-device READY |
 | Enterprise license parsing, SN lookup and authorization | App stores proofs, never a signing private key or portal credentials |
@@ -41,7 +41,7 @@ flutter:
     - assets/enterprise-licenses.json
 ```
 
-For production, replace `main` with a reviewed Flutter adapter commit. The adapter pins Android Maven Central `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.14` and iOS SPM product `EvenDevicesSDK` at exact tag `0.1.0-beta.14` from [enterprise_sdk](https://github.com/even-realities/enterprise_sdk). Native SDK tags are not Flutter plugin release references. Existing beta.14 SPM tags in the Flutter repository remain available for earlier consumers.
+For production, replace `main` with a reviewed Flutter adapter commit. The beta.15 adapter pins both native dependencies to `0.1.0-beta.15`: Android coordinate `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.15` and iOS SPM product `EvenDevicesSDK` at the exact tag from [enterprise_sdk](https://github.com/even-realities/enterprise_sdk). Android resolves the artifact from Maven Central. Native SDK tags are not Flutter plugin release references. Existing beta.14 SPM tags in the Flutter repository remain available for earlier consumers.
 
 ```bash
 flutter config --enable-swift-package-manager
@@ -365,10 +365,10 @@ Test both platforms with exact licensed devices: missing-SN denial, two-leg READ
 ## 10. References and baseline
 
 - [Repository and Flutter example](https://github.com/even-realities/flutter_enterprise_sdk)
-- [Public Dart client at the documented adapter commit](https://github.com/even-realities/flutter_enterprise_sdk/blob/ea53058edac83a6d7ecc6406593ab383c1f41e48/lib/src/client.dart)
-- [Public event models](https://github.com/even-realities/flutter_enterprise_sdk/blob/ea53058edac83a6d7ecc6406593ab383c1f41e48/lib/src/models.dart)
-- [Shared logical Even Hub command contract](https://github.com/even-realities/enterprise_sdk/blob/0.1.0-beta.14/native/protocol/evenhub_commands.json)
+- [Public Dart client](../../lib/src/client.dart)
+- [Public event models](../../lib/src/models.dart)
+- [Shared logical Even Hub command contract](https://github.com/even-realities/enterprise_sdk/blob/0.1.0-beta.15/native/protocol/evenhub_commands.json)
 - [Android Kotlin guide](https://github.com/even-realities/enterprise_sdk/blob/main/docs/enterprise/enterprise-android-sdk.md) / [iOS Swift guide](https://github.com/even-realities/enterprise_sdk/blob/main/docs/enterprise/enterprise-ios-sdk.md)
 - [Even Hub official documentation: Get Started / Overview](https://hub.evenrealities.com/docs/get-started/overview)
 
-Native source build baseline: `f931d52d4716fd150f885f5168b64faabf20783a`. Native package version: `0.1.0-beta.14`. Installation examples and API signatures were checked against the current adapter and shipped native artifacts; physical integration remains the host team's device acceptance step.
+Native source build baseline: `7768baa07426d8536b0d10e3e08a9341ee3db7b2`. Native package version: `0.1.0-beta.15`. Installation examples and API signatures were checked against the current adapter and shipped native artifacts; physical integration remains the host team's device acceptance step.

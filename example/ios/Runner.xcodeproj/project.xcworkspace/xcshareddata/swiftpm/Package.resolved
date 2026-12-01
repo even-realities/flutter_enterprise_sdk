@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/even-realities/enterprise_sdk.git",
       "state" : {
-        "revision" : "278aa6c893f17ac58a4d3987bd8f5311a6988144",
-        "version" : "0.1.0-beta.14"
+        "revision" : "250aa0490733c963d5b96cad3c27478d1b23a3e4",
+        "version" : "0.1.0-beta.15"
       }
     }
   ],

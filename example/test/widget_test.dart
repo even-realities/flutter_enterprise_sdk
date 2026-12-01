@@ -147,6 +147,7 @@ void main() {
           {String? side,
           String target = sn,
           int generation = 10,
+          int? attempt,
           String? failure,
           String namespace = 'native-demo'}) =>
       event(tester, {
@@ -160,7 +161,8 @@ void main() {
         if (side != null)
           'endpointId':
               side == 'left' ? 'AA:BB:CC:DD:EE:01' : 'AA:BB:CC:DD:EE:02',
-        if (side != null) 'attemptGeneration': side == 'left' ? 21 : 22,
+        if (side != null)
+          'attemptGeneration': attempt ?? (side == 'left' ? 21 : 22),
         if (failure != null) 'failure': failure,
       });
 
@@ -315,13 +317,16 @@ void main() {
     await g2(tester, 'enterpriseAuthorizing', side: 'left');
     expect(find.text('企业验签中'), findsWidgets);
     await g2(tester, 'ready', side: 'left');
+    await g2(tester, 'linkRetrying', side: 'right');
+    expect(find.text('建链重试中'), findsWidgets);
+    expect(find.text('已就绪'), findsOneWidget);
     expect(find.text('G2 READY'), findsNothing);
     expect(
         tester
             .widget<FilledButton>(find.byKey(const ValueKey('sync-time')))
             .onPressed,
         isNull);
-    await g2(tester, 'ready', side: 'right');
+    await g2(tester, 'ready', side: 'right', attempt: 23);
     expect(find.text('G2 READY'), findsNothing);
     await g2(tester, 'ready');
     expect(find.text('G2 READY'), findsOneWidget);
@@ -388,11 +393,13 @@ void main() {
     await launch(tester);
     await initialize(tester);
     await ready(tester);
-    await g2(tester, 'failed', side: 'left', failure: 'connectionFailed');
+    await g2(tester, 'failed', side: 'left', failure: 'connectionTimeout');
     await g2(tester, 'ready', target: otherSn, generation: 11);
     expect(find.text('G2 READY'), findsNothing);
     expect(find.text(sn), findsWidgets);
     expect(find.text(otherSn), findsNothing);
+    await tab(tester, '设备');
+    expect(find.text('物理连接超时'), findsWidgets);
     await discovery(tester, target: otherSn);
     await tab(tester, '扫描');
     await tester.ensureVisible(find.byKey(const ValueKey('connect-$otherSn')));

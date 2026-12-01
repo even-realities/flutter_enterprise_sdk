@@ -25,8 +25,11 @@ actual = {p.as_posix() for folder in ('android/maven', 'ios/Frameworks', 'licens
           for p in Path(folder).rglob('*') if p.is_file()}
 actual.update(('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'Package.swift', 'PROVENANCE.md', 'spm/provenance.json'))
 version = re.search(r'^version: (\S+)$', Path('pubspec.yaml').read_text(), re.M).group(1)
-source = Path(f'source/native-sdk-{version}.tar.gz')
-swift_zip = Path(f'spm/EvenDevicesSDK-{version}.xcframework.zip')
+# The historical binary package and its source archive use their own version.
+legacy_package = Path('Package.swift').read_text()
+archive_version = re.search(r'path: "spm/EvenDevicesSDK-([^"]+)\.xcframework\.zip"', legacy_package).group(1)
+source = Path(f'source/native-sdk-{archive_version}.tar.gz')
+swift_zip = Path(f'spm/EvenDevicesSDK-{archive_version}.xcframework.zip')
 actual.update((source.as_posix(), swift_zip.as_posix()))
 assert actual == expected.keys(), 'Artifact inventory differs from the manifest'
 for name, digest in expected.items():
@@ -34,10 +37,7 @@ for name, digest in expected.items():
     assert not path.is_symlink(), f'External artifact link: {name}'
     assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, f'Hash mismatch: {name}'
 
-# Maven metadata/sidecars must describe the very AAR that ships inside this package.
-# The adapters pin the same immutable native release through Maven Central and
-# the standalone native repository. Root Package.swift remains the legacy archive
-# and is independently hash-checked above, never a dependency of this adapter.
+# Verify the Android and iOS adapter pins independently of the legacy archive.
 assert f'even-devices-native-android:{version}"' in Path('android/build.gradle').read_text()
 gradle = Path('android/build.gradle').read_text()
 assert 'mavenCentral()' in gradle
@@ -52,8 +52,9 @@ assert package['products'][0]['name'] == 'even-devices-native'
 assert package['targets'][0]['dependencies'][0]['product'][:2] == ['EvenDevicesSDK', 'enterprise_sdk']
 assert Path('ios/even_devices_native/Sources/even_devices_native/PrivacyInfo.xcprivacy').is_file()
 assert not Path('ios/even_devices_native.podspec').exists(), 'Unexpected CocoaPods fallback'
-base = Path('android/maven/com/evenrealities/devices/even-devices-native-android') / version
-stem = 'even-devices-native-android-' + version
+# Maven metadata and sidecars describe the archived AAR.
+base = Path('android/maven/com/evenrealities/devices/even-devices-native-android') / archive_version
+stem = 'even-devices-native-android-' + archive_version
 for suffix in ('aar', 'module', 'pom'):
     artifact = base / f'{stem}.{suffix}'
     for algorithm in ('md5', 'sha1', 'sha256', 'sha512'):
@@ -106,11 +107,12 @@ for platform in ('android', 'ios'):
         assert record['working_tree_dirty'] is False
         # This immutable build-time record predates publishing; registry state is checked separately.
         assert record['remote_published'] is False
-        assert record['coordinate'].endswith(':' + version)
+        assert record['coordinate'].endswith(':' + archive_version)
         assert len(record['android_source_sha256']) == 64
     else:
         assert record['source_dirty'] is False
-        assert record['version'] == version and record['build_number'] == version.rsplit('.', 1)[-1]
+        assert record['version'] == archive_version
+        assert record['build_number'] == archive_version.rsplit('.', 1)[-1]
         assert all(len(digest) == 64 for digest in record['source_sha256'].values())
         assert any('G2EvenHub' in path for path in record['source_sha256'])
 
@@ -126,10 +128,10 @@ with tarfile.open(source, 'r:gz') as archive, tempfile.TemporaryDirectory() as w
     head = subprocess.check_output(['git', 'bundle', 'list-heads', str(bundle), 'refs/heads/main'], text=True)
     assert head.split() == [ios['source_commit'], 'refs/heads/main'], 'Native source revision mismatch'
 
-# The remote SwiftPM release must match the archived framework from the packaging run.
+# The legacy SwiftPM release must match the framework from its packaging run.
 assert Path('spm/provenance.json').read_bytes() == Path('build_records/ios.json').read_bytes()
 assert swift_zip.name == ios['zip'] and expected[swift_zip.as_posix()] == ios['zip_sha256']
-assert f'path: "{swift_zip}"' in Path('Package.swift').read_text()
+assert f'path: "{swift_zip}"' in legacy_package
 framework = Path('ios/Frameworks/EvenDevicesSDK.xcframework')
 with zipfile.ZipFile(swift_zip) as archive:
     prefix = framework.name + '/'

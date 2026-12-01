@@ -1,3 +1,8 @@
+## 0.1.0-beta.15
+
+- Pin both native SDK dependencies to beta.15 through Maven Central and SwiftPM.
+- Surface classified Android G2 connection, timeout and authentication failures once per pair generation. Initial pre-contact GATT 133 recovery retries only the failed endpoint.
+
 ## Dependency integration
 
 - Resolve native beta.14 through Maven Central on Android and an exact SwiftPM package on iOS.

@@ -200,6 +200,9 @@ class EvenDevicesNativePlugin : FlutterPlugin, MethodChannel.MethodCallHandler,
             namespace = requestedNamespace
         }
         val ownerEpoch = epoch
+        // The native main-thread callback emits the classified failure immediately before
+        // its compatibility AUTH result. Keep this marker local to the SDK initialization.
+        var classifiedFailureGeneration: Long? = null
         try {
             sdk.initialize(context, bundle,
                 onEvent = transport@{ event ->
@@ -216,7 +219,11 @@ class EvenDevicesNativePlugin : FlutterPlugin, MethodChannel.MethodCallHandler,
                         discovery(value)?.let { emit(ownerEpoch, requestedNamespace, it) }
                     }
                 },
-                onG2AuthEvent = { event ->
+                onG2AuthEvent = auth@{ event ->
+                    if (!event.ready && classifiedFailureGeneration == event.generation) {
+                        classifiedFailureGeneration = null
+                        return@auth
+                    }
                     emit(ownerEpoch, requestedNamespace, mapOf(
                         "type" to "g2", "sn" to event.sn,
                         "generation" to event.generation, "sessionGeneration" to null,
@@ -236,11 +243,14 @@ class EvenDevicesNativePlugin : FlutterPlugin, MethodChannel.MethodCallHandler,
                     ), connectionRevision)
                 },
                 onG2ConnectionEvent = { event ->
+                    val pairFailed = event.phase == "pairFailed"
+                    if (pairFailed) classifiedFailureGeneration = event.generation
                     emit(ownerEpoch, requestedNamespace, mapOf(
                         "type" to "g2", "sn" to event.sn, "generation" to event.generation,
                         "sessionGeneration" to event.session, "attemptGeneration" to event.attempt,
                         "endpointId" to event.endpoint, "side" to sideForAddress(event.endpoint),
-                        "phase" to event.phase, "failure" to event.failure,
+                        "phase" to if (pairFailed) "failed" else event.phase,
+                        "failure" to event.failure,
                     ), connectionRevision)
                 },
                 onOtaEvent = { event ->

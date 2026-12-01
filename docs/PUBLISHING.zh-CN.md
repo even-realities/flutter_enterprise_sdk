@@ -4,8 +4,8 @@ SDK 使用 Apache 2.0 许可。Android/iOS 原生源码、共享协议、原生�
 
 | 平台 | 当前分发入口 | 发布维护位置 |
 | --- | --- | --- |
-| Android | `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.14` | 原生仓库构建并上传 Maven Central；坐标不变 |
-| iOS | `https://github.com/even-realities/enterprise_sdk.git`，exact `0.1.0-beta.14`，product `EvenDevicesSDK` | 原生仓库根目录 `Package.swift` 和对应版本 tag |
+| Android | `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.15` | 原生仓库构建并上传 Maven Central；坐标不变 |
+| iOS | `https://github.com/even-realities/enterprise_sdk.git`，exact `0.1.0-beta.15`，product `EvenDevicesSDK` | 原生仓库根目录 `Package.swift` 和对应版本 tag |
 | Flutter | `https://github.com/even-realities/flutter_enterprise_sdk.git` | 本仓库 `main` 或审核后的插件 commit |
 
 ## 原生 SDK 发布
@@ -14,11 +14,11 @@ SDK 使用 Apache 2.0 许可。Android/iOS 原生源码、共享协议、原生�
 
 此次仓库拆分复用原始 beta.14 二进制，不重新发布已存在的 Maven 版本。下一次有原生改动时使用新的版本，并在原生仓库完成 Android/iOS 测试、产物校验、SPM 解析及双平台宿主构建。传输成功、构建通过或自动化测试通过均不能代替真机接入及 OTA 安装验收。
 
-本仓库的 `android/maven`、`ios/Frameworks`、`spm`、`source`、根目录 `Package.swift`、原有版本 tag 和 `tool/package_maven_central.py` / `tool/publish_maven_central.py` 保留用于既有版本的来源核验。历史 `PROVENANCE.md`、`build_records` 和校验清单描述原始构建，不改写为新仓库身份。后续原生发行应使用原生仓库的脚本。
+本仓库的 `android/maven`、`ios/Frameworks`、`spm`、`source`、根目录 `Package.swift`、原有版本 tag 和 `tool/package_maven_central.py` / `tool/publish_maven_central.py` 保留用于既有版本的来源核验。`PROVENANCE.md` 记录当前依赖，同时保留旧构建来源。历史 `build_records` 和二进制校验值保留原始构建记录。后续原生发行应使用原生仓库的脚本。
 
 ## Flutter 插件更新
 
-1. 原生 SDK 两端发布完成并可从远端解析后，再更新 `android/build.gradle` 的 Maven 版本和 `ios/even_devices_native/Package.swift` 的 exact 版本。
+1. 同步更新 `pubspec.yaml`、`android/build.gradle` 的 Maven 版本和 `ios/even_devices_native/Package.swift` 的 exact 版本。Android 可以先用同版本本地 Maven 包验证。两端原生依赖均可从公共仓库解析后再发布插件。
 2. 两端指向同一原生版本；iOS package identity 为 `enterprise_sdk`，product 保持 `EvenDevicesSDK`。
 3. 在插件和 `example` 分别执行 `fvm flutter pub get`、`fvm flutter analyze`、`fvm flutter test`；运行 `tool/verify_artifacts.sh` 核验归档与依赖契约。
 4. 远端解析 SPM 并更新示例的 `Package.resolved`，构建 Android APK 和 iOS 宿主。记录实际解析的原生 tag/commit 和产物校验值。

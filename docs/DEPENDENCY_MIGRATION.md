@@ -2,7 +2,7 @@
 
 ## Native repository split — 2026-11-11
 
-The current iOS adapter resolves `EvenDevicesSDK` exact `0.1.0-beta.14` from
+At the time of the split, the iOS adapter resolved `EvenDevicesSDK` exact `0.1.0-beta.14` from
 [enterprise_sdk](https://github.com/even-realities/enterprise_sdk). Android keeps
 the same beta.14 Maven Central coordinate. Native runtime code and the original
 XCFramework ZIP are unchanged; only the SPM repository/package identity changes.

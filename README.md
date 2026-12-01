@@ -17,8 +17,8 @@ The Enterprise SDK is currently in **alpha**, with access by application. To con
 | Application | Install | Get started |
 | --- | --- | --- |
 | Flutter | Add `even_devices_native` as a Git dependency. | [Flutter setup](#install-flutter) |
-| Native Android | Add `mavenCentral()` and `implementation("com.evenrealities.devices:even-devices-native-android:0.1.0-beta.14")` to your Gradle configuration. | [Kotlin integration](docs/NATIVE_SDK.md#android--maven-central) |
-| Native iOS | In Xcode, add [enterprise_sdk](https://github.com/even-realities/enterprise_sdk.git) through Swift Package Manager; select exact version `0.1.0-beta.14` and product `EvenDevicesSDK`. | [Swift integration](docs/NATIVE_SDK.md#ios--swift-package-manager) |
+| Native Android | Add `mavenCentral()` and `implementation("com.evenrealities.devices:even-devices-native-android:0.1.0-beta.15")` to your Gradle configuration. | [Kotlin integration](docs/NATIVE_SDK.md#android--maven-central) |
+| Native iOS | In Xcode, add [enterprise_sdk](https://github.com/even-realities/enterprise_sdk.git) through Swift Package Manager; select exact version `0.1.0-beta.15` and product `EvenDevicesSDK`. | [Swift integration](docs/NATIVE_SDK.md#ios--swift-package-manager) |
 
 Native source, native examples and release tooling are maintained in the dedicated [enterprise_sdk repository](https://github.com/even-realities/enterprise_sdk). Existing Flutter-repository SPM tags remain available for compatibility.
 
@@ -40,10 +40,10 @@ dependencies:
   even_devices_native:
     git:
       url: https://github.com/even-realities/flutter_enterprise_sdk.git
-      ref: ea53058edac83a6d7ecc6406593ab383c1f41e48
+      ref: main
 ```
 
-This pins the Flutter adapter to a reviewed commit. Both native SDK dependencies use `0.1.0-beta.14`.
+The Flutter adapter pins both native SDKs to `0.1.0-beta.15`. For production builds, replace `main` with a reviewed Flutter adapter commit.
 
 Enable Swift Package Manager before building iOS (required on the validated Flutter 3.32 toolchain):
 

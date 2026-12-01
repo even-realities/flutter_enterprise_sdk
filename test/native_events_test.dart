@@ -104,6 +104,32 @@ void main() {
     expect(() => event.details.clear(), throwsUnsupportedError);
   });
 
+  test('pair failure preserves the native reason and failed attempt', () {
+    for (final failure in [
+      'connectionFailed',
+      'connectionTimeout',
+      'authenticationFailed',
+    ]) {
+      final event = EvenDevicesEvent.fromNative({
+        'type': 'g2',
+        'phase': 'failed',
+        'generation': 7,
+        'sessionGeneration': 8,
+        'attemptGeneration': 9,
+        'endpointId': 'right-uuid',
+        'side': 'right',
+        'failure': failure,
+      });
+      expect(event.phase, 'failed');
+      expect(event.failure, failure);
+      expect(event.generation, 7);
+      expect(event.sessionGeneration, 8);
+      expect(event.attemptGeneration, 9);
+      expect(event.endpointId, 'right-uuid');
+      expect(event.side, 'right');
+    }
+  });
+
   test('invalid native envelope or generation never becomes a valid event', () {
     for (final payload in [
       null,

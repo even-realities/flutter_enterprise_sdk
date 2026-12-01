@@ -1,8 +1,8 @@
 # Native artifact provenance
 
-This independent adapter pins both platforms through Maven Central and SwiftPM to standalone **0.1.0-beta.14** SDK. The native cores own the G2 OTA transaction and post-reconnect verification, along with all ten EvenHub application commands, semantic events, page leases, image/transport fragmentation, ACK correlation and cancellation. Flutter only forwards logical arguments and events.
+The beta.15 adapter pins both platforms to standalone **0.1.0-beta.15**. The [native release record](https://github.com/even-realities/enterprise_sdk/blob/0.1.0-beta.15/release.json) identifies the source commit and artifact hashes. The adapter uses Maven Central on Android and the exact `enterprise_sdk` tag on iOS. The native cores own the G2 OTA transaction and post-reconnect verification, along with all ten EvenHub application commands, semantic events, page leases, image/transport fragmentation, ACK correlation and cancellation. Flutter only forwards logical arguments and events.
 
-## Native binaries and corresponding source
+## Archived beta.14 binaries and corresponding source
 
 Both platforms use native source commit `f931d52d4716fd150f885f5168b64faabf20783a` from the self-contained Git bundle in the [beta.14 source archive](source/native-sdk-0.1.0-beta.14.tar.gz). The compressed archive SHA-256 is `1e48dc1507515a83af8aba917db78e4905c41d796b11e1ef4b1956201b7945a9`. Extract the archive and follow `BUILD.md` to clone the bundled repository and run `tool/package_native_sdk.sh 0.1.0-beta.14` with build number 14.
 

@@ -289,8 +289,13 @@ class _DashboardState extends State<_Dashboard> {
         pair.historyRecorded = true;
         _rememberDevice(pair);
       }
-    } else if (const {'failed', 'disconnected', 'connecting', 'retrying'}
-        .contains(event.phase)) {
+    } else if (const {
+      'failed',
+      'disconnected',
+      'connecting',
+      'retrying',
+      'linkRetrying',
+    }.contains(event.phase)) {
       pair.ready = false;
       pair.phase = event.phase!;
       if (event.phase == 'failed' || event.phase == 'disconnected') {
@@ -1599,6 +1604,7 @@ String _phaseName(String? phase) =>
       'enterpriseAuthorizing': '企业验签中',
       'businessAuthenticating': '业务 AUTH 中',
       'retrying': '正在重试',
+      'linkRetrying': '建链重试中',
       'ready': '已就绪',
       'disconnected': '已断开',
       'disconnectRequested': '断开请求已提交',
@@ -1629,6 +1635,7 @@ String _failureName(String? code) =>
       'nativeSdkError': '原生 SDK 拒绝操作',
       'nativeError': '原生 SDK 拒绝操作',
       'connectionFailed': '物理连接失败',
+      'connectionTimeout': '物理连接超时',
       'authenticationFailed': '原生授权失败',
       'enterpriseServiceMissing': '未发现企业服务 8450',
       'characteristicMissing': '缺少企业服务特征',

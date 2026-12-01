@@ -17,8 +17,8 @@ Enterprise SDK 当前处于 **alpha 申请阶段**。要让自己的应用连接
 | 应用 | 安装方式 | 接入指南 |
 | --- | --- | --- |
 | Flutter | 通过 Git 依赖引入 `even_devices_native`。 | [Flutter 安装](#安装-flutter) |
-| 原生 Android | 在 Gradle 中添加 `mavenCentral()` 和 `implementation("com.evenrealities.devices:even-devices-native-android:0.1.0-beta.14")`。 | [Kotlin 接入](docs/NATIVE_SDK.md#android--maven-central) |
-| 原生 iOS | 在 Xcode 中通过 Swift Package Manager 添加[enterprise_sdk 仓库](https://github.com/even-realities/enterprise_sdk.git)，选择精确版本 `0.1.0-beta.14` 和 `EvenDevicesSDK` product。 | [Swift 接入](docs/NATIVE_SDK.md#ios--swift-package-manager) |
+| 原生 Android | 在 Gradle 中添加 `mavenCentral()` 和 `implementation("com.evenrealities.devices:even-devices-native-android:0.1.0-beta.15")`。 | [Kotlin 接入](docs/NATIVE_SDK.md#android--maven-central) |
+| 原生 iOS | 在 Xcode 中通过 Swift Package Manager 添加[enterprise_sdk 仓库](https://github.com/even-realities/enterprise_sdk.git)，选择精确版本 `0.1.0-beta.15` 和 `EvenDevicesSDK` product。 | [Swift 接入](docs/NATIVE_SDK.md#ios--swift-package-manager) |
 
 原生源码、原生示例和发布脚本在独立的 [enterprise_sdk 仓库](https://github.com/even-realities/enterprise_sdk)维护。Flutter 仓库原有 SPM tag 继续保留供现有项目使用。
 
@@ -40,10 +40,10 @@ dependencies:
   even_devices_native:
     git:
       url: https://github.com/even-realities/flutter_enterprise_sdk.git
-      ref: ea53058edac83a6d7ecc6406593ab383c1f41e48
+      ref: main
 ```
 
-上面的依赖将 Flutter 适配层固定到审核后的 commit；两端原生 SDK 依赖均为 `0.1.0-beta.14`。
+Flutter 适配层将两端原生 SDK 固定为 `0.1.0-beta.15`。生产构建建议将 `main` 替换为已审核的 Flutter 适配层提交。
 
 要求：Android 5.0+（API 21）、iOS 15+，以及已启用企业服务的眼镜固件。仓库使用 Flutter 3.32.0；构建要求与蓝牙权限见[平台配置](docs/INTEGRATION.zh-CN.md#平台要求)。iOS 宿主须在 `Info.plist` 中添加 `NSBluetoothAlwaysUsageDescription`。
 
