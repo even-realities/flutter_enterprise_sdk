@@ -1,6 +1,6 @@
 # Native artifact provenance
 
-The beta.15 adapter pins both platforms to standalone **0.1.0-beta.15**. The [native release record](https://github.com/even-realities/enterprise_sdk/blob/0.1.0-beta.15/release.json) identifies the source commit and artifact hashes. The adapter uses Maven Central on Android and the exact `enterprise_sdk` tag on iOS. The native cores own the G2 OTA transaction and post-reconnect verification, along with all ten EvenHub application commands, semantic events, page leases, image/transport fragmentation, ACK correlation and cancellation. Flutter only forwards logical arguments and events.
+The beta.16 adapter pins both platforms to standalone **0.1.0-beta.16**. The [native release record](https://github.com/even-realities/enterprise_sdk/blob/0.1.0-beta.16/release.json) identifies the source commit and artifact hashes. The adapter uses the local Maven distribution pending Central publication on Android and the exact `enterprise_sdk` tag on iOS. The native cores own the G2 OTA transaction and post-reconnect verification, along with all ten EvenHub application commands, semantic events, page leases, image/transport fragmentation, ACK correlation and cancellation. Flutter only forwards logical arguments and events.
 
 ## Archived beta.14 binaries and corresponding source
 

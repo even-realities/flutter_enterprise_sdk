@@ -4,6 +4,10 @@ English | [简体中文](README.zh-CN.md)
 
 A Flutter-based SDK for building your own Android and iOS applications for **Even G2 glasses**. Native Kotlin and Swift SDKs are also available for direct integration. The native SDKs handle Bluetooth connections, device authorization, display commands, microphone audio, and firmware updates.
 
+## What's new in 0.1.0-beta.16
+
+The Flutter adapter pins both native SDKs to `0.1.0-beta.16`. The native SDKs split long Even Hub text commands using the ATT write capacity of the active Bluetooth connection and continue to manage page heartbeats. Existing Flutter APIs accept the same text arguments. [Native beta.16 release](https://github.com/even-realities/enterprise_sdk/tree/0.1.0-beta.16).
+
 ## Get access
 
 The Enterprise SDK is currently in **alpha**, with access by application. To connect your application to glasses:
@@ -17,8 +21,8 @@ The Enterprise SDK is currently in **alpha**, with access by application. To con
 | Application | Install | Get started |
 | --- | --- | --- |
 | Flutter | Add `even_devices_native` as a Git dependency. | [Flutter setup](#install-flutter) |
-| Native Android | Add `mavenCentral()` and `implementation("com.evenrealities.devices:even-devices-native-android:0.1.0-beta.15")` to your Gradle configuration. | [Kotlin integration](docs/NATIVE_SDK.md#android--maven-central) |
-| Native iOS | In Xcode, add [enterprise_sdk](https://github.com/even-realities/enterprise_sdk.git) through Swift Package Manager; select exact version `0.1.0-beta.15` and product `EvenDevicesSDK`. | [Swift integration](docs/NATIVE_SDK.md#ios--swift-package-manager) |
+| Native Android | Use `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.16` with the local Maven distribution while Maven Central publication is pending. | [Kotlin integration](docs/NATIVE_SDK.md#android--maven-central) |
+| Native iOS | In Xcode, add [enterprise_sdk](https://github.com/even-realities/enterprise_sdk.git) through Swift Package Manager; select exact version `0.1.0-beta.16` and product `EvenDevicesSDK`. | [Swift integration](docs/NATIVE_SDK.md#ios--swift-package-manager) |
 
 Native source, native examples and release tooling are maintained in the dedicated [enterprise_sdk repository](https://github.com/even-realities/enterprise_sdk). Existing Flutter-repository SPM tags remain available for compatibility.
 
@@ -27,7 +31,7 @@ Native source, native examples and release tooling are maintained in the dedicat
 - Device discovery, left/right temple connection status, enterprise authorization, and time synchronization.
 - Even Hub page, text, image, audio, IMU, menu, and interaction commands. Native SDKs own protocol encoding, responses, and page heartbeats.
 - G2 firmware updates through the native SDKs. See the [OTA integration guide](docs/NATIVE_SDK.md#g2-firmware-updates).
-- Android SDK from Maven Central and iOS SDK from Swift Package Manager, plus a demo with separate scan, device, Even Hub, and log views.
+- Flutter demo with separate scan, device, Even Hub, and log views.
 
 Current scope: G2. See [supported capabilities and limits](docs/SCOPE.md).
 
@@ -43,7 +47,7 @@ dependencies:
       ref: main
 ```
 
-The Flutter adapter pins both native SDKs to `0.1.0-beta.15`. For production builds, replace `main` with a reviewed Flutter adapter commit.
+For production builds, replace `main` with a reviewed Flutter adapter commit.
 
 Enable Swift Package Manager before building iOS (required on the validated Flutter 3.32 toolchain):
 
@@ -53,7 +57,7 @@ flutter config --enable-swift-package-manager
 
 For a build-local setting, use `FLUTTER_SWIFT_PACKAGE_MANAGER=true flutter build ios`.
 The plugin requires Flutter 3.32+ and uses SPM for iOS; it has no CocoaPods fallback.
-Android hosts must include `google()` and `mavenCentral()` in their dependency repositories.
+Android hosts must include `google()` and `mavenCentral()` in their dependency repositories. While beta.16 publication is pending, also add the [local Maven repository](docs/NATIVE_SDK.md#android--maven-central).
 See [integration setup](docs/INTEGRATION.zh-CN.md#原生依赖管理) for existing iOS projects.
 
 Requirements: Android 5.0+ (API 21), iOS 15+, and glasses firmware with the enterprise service enabled. The repository uses Flutter 3.32.0; see [platform setup](docs/INTEGRATION.zh-CN.md#平台要求) for build requirements and Bluetooth permissions. Add `NSBluetoothAlwaysUsageDescription` to your iOS app's `Info.plist`.
