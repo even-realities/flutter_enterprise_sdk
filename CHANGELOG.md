@@ -1,3 +1,8 @@
+## 0.1.0-beta.16
+
+- Pin both native SDKs to beta.16 for Even Hub long-text fragmentation based on the negotiated ATT write capacity.
+- Keep request handling and page heartbeats in the native SDKs.
+
 ## 0.1.0-beta.15
 
 - Pin both native SDK dependencies to beta.15 through Maven Central and SwiftPM.

@@ -4,8 +4,8 @@ SDK 使用 Apache 2.0 许可。Android/iOS 原生源码、共享协议、原生�
 
 | 平台 | 当前分发入口 | 发布维护位置 |
 | --- | --- | --- |
-| Android | `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.15` | 原生仓库构建并上传 Maven Central；坐标不变 |
-| iOS | `https://github.com/even-realities/enterprise_sdk.git`，exact `0.1.0-beta.15`，product `EvenDevicesSDK` | 原生仓库根目录 `Package.swift` 和对应版本 tag |
+| Android | `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.16` | 原生仓库提供本地 Maven 包，Maven Central 发布待完成 |
+| iOS | `https://github.com/even-realities/enterprise_sdk.git`，exact `0.1.0-beta.16`，product `EvenDevicesSDK` | 原生仓库根目录 `Package.swift` 和对应版本 tag |
 | Flutter | `https://github.com/even-realities/flutter_enterprise_sdk.git` | 本仓库 `main` 或审核后的插件 commit |
 
 ## 原生 SDK 发布

@@ -13,7 +13,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/even-realities/enterprise_sdk.git",
-            exact: "0.1.0-beta.15"
+            exact: "0.1.0-beta.16"
         ),
     ],
     targets: [

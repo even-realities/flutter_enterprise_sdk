@@ -4,6 +4,10 @@
 
 基于 Flutter 的 SDK，用于构建连接 **Even G2 glasses** 的 Android 和 iOS 应用，也提供 Kotlin、Swift 原生 SDK 供直接接入。蓝牙连接、设备授权、显示指令、麦克风音频和固件升级均由原生 SDK 处理。
 
+## 0.1.0-beta.16 更新
+
+Flutter 适配层的 Android 和 iOS 依赖均固定为 `0.1.0-beta.16`。原生 SDK 按当前蓝牙连接的 ATT 写入容量分片发送 Even Hub 长文本，并负责页面心跳。Flutter 接口继续接收原有的文字参数。[原生 beta.16 版本](https://github.com/even-realities/enterprise_sdk/tree/0.1.0-beta.16)。
+
 ## 申请使用
 
 Enterprise SDK 当前处于 **alpha 申请阶段**。要让自己的应用连接 glasses：
@@ -17,8 +21,8 @@ Enterprise SDK 当前处于 **alpha 申请阶段**。要让自己的应用连接
 | 应用 | 安装方式 | 接入指南 |
 | --- | --- | --- |
 | Flutter | 通过 Git 依赖引入 `even_devices_native`。 | [Flutter 安装](#安装-flutter) |
-| 原生 Android | 在 Gradle 中添加 `mavenCentral()` 和 `implementation("com.evenrealities.devices:even-devices-native-android:0.1.0-beta.15")`。 | [Kotlin 接入](docs/NATIVE_SDK.md#android--maven-central) |
-| 原生 iOS | 在 Xcode 中通过 Swift Package Manager 添加[enterprise_sdk 仓库](https://github.com/even-realities/enterprise_sdk.git)，选择精确版本 `0.1.0-beta.15` 和 `EvenDevicesSDK` product。 | [Swift 接入](docs/NATIVE_SDK.md#ios--swift-package-manager) |
+| 原生 Android | Gradle 依赖使用 `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.16`。Maven Central 发布完成前使用本地 Maven 包。 | [Kotlin 接入](docs/NATIVE_SDK.md#android--maven-central) |
+| 原生 iOS | 在 Xcode 中通过 Swift Package Manager 添加[enterprise_sdk 仓库](https://github.com/even-realities/enterprise_sdk.git)，选择精确版本 `0.1.0-beta.16` 和 `EvenDevicesSDK` product。 | [Swift 接入](docs/NATIVE_SDK.md#ios--swift-package-manager) |
 
 原生源码、原生示例和发布脚本在独立的 [enterprise_sdk 仓库](https://github.com/even-realities/enterprise_sdk)维护。Flutter 仓库原有 SPM tag 继续保留供现有项目使用。
 
@@ -27,7 +31,7 @@ Enterprise SDK 当前处于 **alpha 申请阶段**。要让自己的应用连接
 - 设备扫描、左右腿连接状态、企业验签和时间同步。
 - Even Hub 页面、文字、图片、音频、IMU、菜单及交互指令；原生 SDK 负责协议编码、应答和页面心跳。
 - G2 固件升级由原生 SDK 执行，接入方式见[升级指南](docs/INTEGRATION.zh-CN.md#g2-固件升级)。
-- 通过 Maven Central 引入 Android SDK，通过 Swift Package Manager 引入 iOS SDK，附带扫描、设备、Even Hub 和日志分开展示的示例。
+- Flutter 示例分别展示扫描、设备、Even Hub 和日志页面。
 
 当前支持 G2，详见[能力与范围](docs/SCOPE.md)。
 
@@ -43,7 +47,7 @@ dependencies:
       ref: main
 ```
 
-Flutter 适配层将两端原生 SDK 固定为 `0.1.0-beta.15`。生产构建建议将 `main` 替换为已审核的 Flutter 适配层提交。
+生产构建建议将 `main` 替换为已审核的 Flutter 适配层提交。
 
 要求：Android 5.0+（API 21）、iOS 15+，以及已启用企业服务的眼镜固件。仓库使用 Flutter 3.32.0；构建要求与蓝牙权限见[平台配置](docs/INTEGRATION.zh-CN.md#平台要求)。iOS 宿主须在 `Info.plist` 中添加 `NSBluetoothAlwaysUsageDescription`。
 
@@ -54,7 +58,7 @@ flutter config --enable-swift-package-manager
 ```
 
 也可仅对当前构建设置 `FLUTTER_SWIFT_PACKAGE_MANAGER=true flutter build ios`。
-插件要求 Flutter 3.32+，iOS 仅使用 SPM。Android 宿主的依赖仓库需要包含 `google()` 和 `mavenCentral()`。
+插件要求 Flutter 3.32+，iOS 使用 SPM。Android 宿主须配置 `google()` 和 `mavenCentral()`，beta.16 发布前还须加入[本地 Maven 仓库](docs/NATIVE_SDK.md#android--maven-central)。
 已有 iOS 工程的迁移步骤见[原生依赖管理](docs/INTEGRATION.zh-CN.md#原生依赖管理)。
 
 ## 如何使用

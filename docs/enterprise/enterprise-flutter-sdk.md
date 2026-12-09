@@ -1,6 +1,6 @@
 # Enterprise Flutter SDK integration guide
 
-This guide targets the Flutter adapter and standalone native SDK **0.1.0-beta.15**.
+This guide targets the Flutter adapter and standalone native SDK **0.1.0-beta.16**.
 
 ## 1. What this SDK provides
 
@@ -10,7 +10,7 @@ This package is distinct from the JavaScript/npm Even Hub SDK. Use [Even Hub: Ge
 
 Other platform guides: [Android Kotlin](https://github.com/even-realities/enterprise_sdk/blob/main/docs/enterprise/enterprise-android-sdk.md), [iOS Swift](https://github.com/even-realities/enterprise_sdk/blob/main/docs/enterprise/enterprise-ios-sdk.md).
 
-| Included | Boundary in beta.15 |
+| Included | Boundary in beta.16 |
 | --- | --- |
 | G2 scanning and left/right pair management | A scan observation or one ready leg is not whole-device READY |
 | Enterprise license parsing, SN lookup and authorization | App stores proofs, never a signing private key or portal credentials |
@@ -41,7 +41,7 @@ flutter:
     - assets/enterprise-licenses.json
 ```
 
-For production, replace `main` with a reviewed Flutter adapter commit. The beta.15 adapter pins both native dependencies to `0.1.0-beta.15`: Android coordinate `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.15` and iOS SPM product `EvenDevicesSDK` at the exact tag from [enterprise_sdk](https://github.com/even-realities/enterprise_sdk). Android resolves the artifact from Maven Central. Native SDK tags are not Flutter plugin release references. Existing beta.14 SPM tags in the Flutter repository remain available for earlier consumers.
+For production, replace `main` with a reviewed Flutter adapter commit. The beta.16 adapter pins both native dependencies to `0.1.0-beta.16`: Android coordinate `com.evenrealities.devices:even-devices-native-android:0.1.0-beta.16` and iOS SPM product `EvenDevicesSDK` at the exact tag from [enterprise_sdk](https://github.com/even-realities/enterprise_sdk). While Maven Central publication is pending, Android resolves beta.16 from the [local Maven distribution](../NATIVE_SDK.md#android--maven-central). Native SDK tags are not Flutter plugin release references. Existing beta.14 SPM tags in the Flutter repository remain available for earlier consumers.
 
 ```bash
 flutter config --enable-swift-package-manager
@@ -367,8 +367,8 @@ Test both platforms with exact licensed devices: missing-SN denial, two-leg READ
 - [Repository and Flutter example](https://github.com/even-realities/flutter_enterprise_sdk)
 - [Public Dart client](../../lib/src/client.dart)
 - [Public event models](../../lib/src/models.dart)
-- [Shared logical Even Hub command contract](https://github.com/even-realities/enterprise_sdk/blob/0.1.0-beta.15/native/protocol/evenhub_commands.json)
+- [Shared logical Even Hub command contract](https://github.com/even-realities/enterprise_sdk/blob/0.1.0-beta.16/native/protocol/evenhub_commands.json)
 - [Android Kotlin guide](https://github.com/even-realities/enterprise_sdk/blob/main/docs/enterprise/enterprise-android-sdk.md) / [iOS Swift guide](https://github.com/even-realities/enterprise_sdk/blob/main/docs/enterprise/enterprise-ios-sdk.md)
 - [Even Hub official documentation: Get Started / Overview](https://hub.evenrealities.com/docs/get-started/overview)
 
-Native source build baseline: `7768baa07426d8536b0d10e3e08a9341ee3db7b2`. Native package version: `0.1.0-beta.15`. Installation examples and API signatures were checked against the current adapter and shipped native artifacts; physical integration remains the host team's device acceptance step.
+Native source build baseline: `a1fab2d16f45f3c9351ad71712f53d9c835fd4a7`. Native package version: `0.1.0-beta.16`. Installation examples and API signatures were checked against the current adapter and shipped native artifacts; physical integration remains the host team's device acceptance step.

@@ -4,7 +4,7 @@
 
 ## 原生依赖
 
-Android 使用 Maven Central 的 beta.15，iOS 使用独立 [enterprise_sdk 仓库](https://github.com/even-realities/enterprise_sdk)通过 SPM 发布的同版本 SDK。运行 iOS 前执行 `fvm flutter config --enable-swift-package-manager`；也可在构建命令前添加 `FLUTTER_SWIFT_PACKAGE_MANAGER=true`。示例已移除 CocoaPods 集成，详见[依赖迁移记录](../docs/DEPENDENCY_MIGRATION.md)。
+示例的 Android 和 iOS 依赖均为 `0.1.0-beta.16`。Android 在 Maven Central 发布完成前使用[本地 Maven 包](../docs/NATIVE_SDK.md#android--maven-central)，iOS 通过 SPM 从 [enterprise_sdk](https://github.com/even-realities/enterprise_sdk) 获取。运行 iOS 前执行 `fvm flutter config --enable-swift-package-manager`；也可在构建命令前添加 `FLUTTER_SWIFT_PACKAGE_MANAGER=true`。示例已移除 CocoaPods 集成，详见[依赖迁移记录](../docs/DEPENDENCY_MIGRATION.md)。
 
 ```bash
 fvm flutter pub get
